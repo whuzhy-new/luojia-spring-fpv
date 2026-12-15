@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071815">
+<meta name="description" content="穿过八一路牌坊，掠过九一二操场，沿樱花大道飞上樱顶。用 Blender 重建武汉大学的春日下午。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="珞珈春日">
+<meta property="og:title" content="飞越武大 · 珞珈春日">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://whuzhy-new.github.io/luojia-spring-fpv/">
+<meta property="og:description" content="从八一路牌坊出发，沿樱花大道飞上樱顶。一段春日下午的武汉大学三维飞越短片。">
+<meta property="og:image" content="https://whuzhy-new.github.io/luojia-spring-fpv/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://whuzhy-new.github.io/luojia-spring-fpv/">
+<title>珞珈春日 · 飞越武大</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./app-icon.png">
+<link rel="stylesheet" href="./screen.css?v=11a">
+<script src="./film.js?v=11a" defer></script>
+<script src="./track.js?v=11a" defer></script>
+<script src="./player.js?v=11a" defer></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="roof" viewBox="0 0 68 48">
+  <path d="M6 24q12 0 25-13l3-5 3 5q14 14 25 13-6 6-28 6T6 24ZM18 21q16 2.6 32 0M26 15q8 2 16 0M16 29v13m9-12v12m18-12v12m9-13v13M10 42h48M34 37v4" stroke-width="2.4"/>
+ </symbol>
+ <symbol id="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".57" fill="currentColor" stroke-width="1.25"/></symbol>
+ <symbol id="p" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.7c0-1.5 1.5-2.3 2.8-1.5l11.1 7.2c1.2.8 1.2 2.4 0 3.2L8.8 20.8C7.5 21.6 6 20.8 6 19.3Z"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M2.5 5.2 9 2.9l6 2.3 6.5-2.3v15.9L15 21l-6-2.2L2.5 21zM9 3.6v14.6M15 5.8v14.7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5.3 5.3 13.4 13.4M18.7 5.3 5.3 18.7"/></symbol>
+ <symbol id="fs" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m6-9v14m6-17v20m6-15v10"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M5 14v4.4c0 1 .6 1.6 1.6 1.6h10.8c1 0 1.6-.6 1.6-1.6V14M12 3v12m-4-4 4 4 4-4"/></symbol>
+</svg>
+<main>
+ <section class="hero" id="poster" aria-labelledby="title">
+  <picture class="art" aria-hidden="true">
+   <source media="(orientation: portrait) and (max-aspect-ratio: 4/5)" srcset="./cover-tall.jpg">
+   <img src="./cover.jpg" alt="" fetchpriority="high">
+  </picture>
+  <header class="masthead inset">
+   <div class="wordmark"><svg aria-hidden="true" viewBox="0 0 68 48"><use href="#roof"/></svg><span>飞越武大</span></div>
+   <button type="button" class="info" aria-label="影片信息" aria-haspopup="dialog" data-dialog="info"><svg aria-hidden="true"><use href="#i"/></svg><span>影片信息</span></button>
+  </header>
+  <div class="intro inset">
+   <h1 id="title"><img width="340" height="107" src="./title.svg" alt="珞珈春日"><span class="seal" aria-hidden="true"><svg viewBox="0 0 32 32" class="flower"><g id="petal"><path d="M16 15C11 12 10 7 13 4l3 2 3-2c3 3 2 8-3 11Z"/></g><use href="#petal" transform="rotate(72 16 16)"/><use href="#petal" transform="rotate(144 16 16)"/><use href="#petal" transform="rotate(216 16 16)"/><use href="#petal" transform="rotate(288 16 16)"/></svg></span></h1>
+   <p id="logline">武汉大学校园三维飞越短片</p>
+   <div class="call">
+    <button type="button" id="watch" class="play" aria-controls="movie"><svg aria-hidden="true"><use href="#p"/></svg><span>播放样片</span></button>
+    <div class="spec"><time class="runtime"></time><i aria-hidden="true"></i><span>1080p</span></div>
+   </div>
+  </div>
+ </section>
+ <section id="cinema" hidden aria-label="影片播放">
+  <div class="screen">
+   <div class="transport">
+    <button id="leave" class="tool" aria-label="返回封面"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    <strong>珞珈春日</strong>
+    <button class="tool" id="fullscreen" aria-label="全屏观看"><svg aria-hidden="true"><use href="#fs"/></svg></button>
+   </div>
+   <div class="filmframe">
+    <video id="movie" controls playsinline webkit-playsinline preload="none" tabindex="0" poster="./player.jpg?v=11a" aria-label="飞越武大 · 珞珈春日"></video>
+    <div class="state wait" hidden id="waiting" role="status">正在加载影片…</div>
+    <div class="state" hidden id="problem" role="alert">
+     <p>影片暂时无法播放，请检查网络。</p><button class="play" id="retry">重试</button>
+    </div>
+    <div class="state ending" hidden id="ending">
+     <button class="play" id="again"><svg aria-hidden="true"><use href="#p"/></svg>重新播放</button>
+    </div>
+   </div>
+   <div class="now">
+    <div class="where"><svg aria-hidden="true"><use href="#sound"/></svg><span id="nowName">武大牌坊</span></div>
+    <div class="stamp"><time id="elapsed">00:00</time><span>/</span><time class="runtime"></time></div>
+   </div>
+  </div>
+ </section>
+ <section id="sequence" aria-labelledby="seqtitle">
+  <div class="sectionhead inset">
+   <h2 id="seqtitle">沿途取景</h2>
+   <button class="route-open" type="button" aria-haspopup="dialog" data-dialog="route"><svg aria-hidden="true"><use href="#map"/></svg>飞行路线</button>
+  </div>
+  <ol class="reel inset" id="places"></ol>
+  <footer class="inset">
+   <button class="footerlink" data-dialog="info" aria-haspopup="dialog">制作与资料来源</button>
+   <a id="download" href="./trailer.mp4" download="飞越武大·珞珈春日.mp4"><svg aria-hidden="true"><use href="#save"/></svg><span>保存样片</span></a>
+  </footer>
+ </section>
+</main>
+<dialog id="route" aria-labelledby="routetitle">
+ <header class="popupbar"><h2 id="routetitle">飞行路线</h2><button aria-label="关闭路线" class="tool" data-close><svg aria-hidden="true"><use href="#x"/></svg></button></header>
+ <div id="mapbox">
+  <img src="./campus.webp" loading="lazy" width="1140" height="1140" alt="北向上，路线从西南角的牌坊向东北经过万林，再经九一二折返樱顶。">
+  <svg id="trace" viewBox="0 0 1140 1140" aria-hidden="true"><path id="flightunder"/><path id="flight"/><g id="leaders"></g><circle id="craft" r="11.5"/></svg>
+  <div class="north" aria-hidden="true">北</div>
+ </div>
+ <div class="maptext">
+  <p id="routeNote">选择地标，从对应镜头开始播放。</p>
+  <p class="credit">虚拟镜头轨迹 · 校园示意图<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · ODbL 1.0</p>
+ </div>
+</dialog>
+<dialog id="info" aria-labelledby="infotitle">
+ <header class="popupbar"><h2 id="infotitle">影片信息</h2><button class="tool" aria-label="关闭影片信息" data-close><svg aria-hidden="true"><use href="#x"/></svg></button></header>
+ <article>
+  <img class="inside" src="./inside.jpg?v=11a" alt="从九一二操场望向行政楼的双塔和中央石阶" loading="lazy">
+  <h3>飞越武大 · 珞珈春日</h3>
+  <p id="synopsis"></p>
+  <p id="journey">从八一路牌坊进入校园，掠过万林艺术博物馆，转向九一二和行政楼。镜头沿樱花大道飞进老斋舍，沿石阶爬升至樱顶，最后回望东湖。</p>
+  <p>这是用 Blender 制作的校园三维动画。阳光按武汉春日下午四点模拟。部分建筑立面、树木和人物活动根据资料推演。片中路线仅用于虚拟取景。</p>
+  <details>
+   <summary>画面与声音</summary>
+   <p id="production"></p>
+   <p>老建筑参考<a href="https://www.bilibili.com/video/BV14q4y1z75r/" target="_blank" rel="noopener noreferrer">武大官方影像</a>及<a href="https://www.hbda.gov.cn/info/3540" target="_blank" rel="noopener noreferrer">历史图纸</a>建模。校名参考<a href="https://www.whu.edu.cn/xxgk/wdbs.htm" target="_blank" rel="noopener noreferrer">武汉大学视觉识别资料</a>，牌坊正面题字按照片描摹。实拍资料仅用于核对，无原片画面或音轨。</p>
+   <p>天空采用 Greg Zaal 与 Jarod Guest 的 Kloofendal 48d Partly Cloudy。天空及部分纹理由 <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener noreferrer">Poly Haven</a> 提供，部分人物与车辆素材来自 <a href="https://mint.gg/free-3d-models" target="_blank" rel="noopener noreferrer">Mint</a>。配乐使用 <a href="https://versilian-studios.com/vsco-community/" target="_blank" rel="noopener noreferrer">VSCO 2 Community Edition</a> 乐器采样。片名采用<a href="./OFL.txt" target="_blank" rel="noopener noreferrer">马善政毛笔楷书</a>。</p>
+  </details>
+  <details>
+   <summary>地图与地形</summary>
+   <div id="attribution">
+    <p>校园和周边的路网、建筑与水系以 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> 和 <a href="https://github.com/Lucyio02-dev/luojia-campus/blob/main/DATA.md" target="_blank" rel="noopener noreferrer">Lucyio02-dev 的《珞珈漫游》</a>为基础。重新投影后，按片中取景需要修整台地、补绘体块和道路。<a href="./campus-data.zip" download>下载校园衍生数据</a>，按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> 提供。</p>
+    <p>城市远景参考 <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> 建筑数据和 <a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener noreferrer">Qian Shi 等人的建筑轮廓</a>。部分高度和立面为推算值。</p>
+    <p>地形与楼高参考 Yufeng Ho、Tom Hengl 的 <a href="https://zenodo.org/records/15645631" target="_blank" rel="noopener noreferrer">GEDTM30</a> 和 Wanben Wu 的 <a href="https://zenodo.org/records/7923866" target="_blank" rel="noopener noreferrer">CNBH-10m</a>。植被参考 <a href="https://registry.opendata.aws/dataforgood-fb-forests/" target="_blank" rel="noopener noreferrer">Meta and World Resources Institute (WRI) — 2024. High Resolution Canopy Height Maps</a>. Source imagery for CHM © 2016 Maxar. 相关数据均经过裁切和重采样，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 署名。</p>
+    <p lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+   </div>
+  </details>
+ </article>
+</dialog>
+<template id="cut"><li><button class="place" type="button"><div class="shot"><img alt=""><time></time></div><span></span></button></li></template>
+<noscript>请启用 JavaScript，或<a href="./trailer.mp4">直接播放视频</a>。</noscript>
+</body>
+</html>
