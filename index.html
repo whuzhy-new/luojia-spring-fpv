@@ -17,11 +17,11 @@
 <title>珞珈春日 · 飞越武大</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./app-icon.png">
-<link rel="stylesheet" href="./screen.css?v=11b">
-<script src="./film.js?v=11b" defer></script>
-<script src="./track.js?v=11b" defer></script>
-<script src="./player.js?v=11b" defer></script>
-<script src="./gallery.js?v=11b" defer></script>
+<link rel="stylesheet" href="./screen.css?v=70q">
+<script src="./film.js?v=70q" defer></script>
+<script src="./track.js?v=70q" defer></script>
+<script src="./player.js?v=70q" defer></script>
+<script src="./gallery.js?v=70q" defer></script>
 </head>
 <body>
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,6 +34,8 @@
  <symbol id="x" viewBox="0 0 24 24"><path d="m5.3 5.3 13.4 13.4M18.7 5.3 5.3 18.7"/></symbol>
  <symbol id="fs" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m6-9v14m6-17v20m6-15v10"/></symbol>
+ <symbol id="arrow" viewBox="0 0 20 20"><path d="m4 8 6 6 6-6"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6"/></symbol>
  <symbol id="save" viewBox="0 0 24 24"><path d="M5 14v4.4c0 1 .6 1.6 1.6 1.6h10.8c1 0 1.6-.6 1.6-1.6V14M12 3v12m-4-4 4 4 4-4"/></symbol>
 </svg>
 <main>
@@ -51,10 +53,10 @@
   </header>
   <div class="intro inset">
    <h1 id="title"><img width="340" height="107" src="./title.svg" alt="珞珈春日"><span class="seal" aria-hidden="true"><svg viewBox="0 0 32 32" class="flower"><g id="petal"><path d="M16 15C11 12 10 7 13 4l3 2 3-2c3 3 2 8-3 11Z"/></g><use href="#petal" transform="rotate(72 16 16)"/><use href="#petal" transform="rotate(144 16 16)"/><use href="#petal" transform="rotate(216 16 16)"/><use href="#petal" transform="rotate(288 16 16)"/></svg></span></h1>
-   <p id="logline">武汉大学校园飞越 · 70 秒正片渲染中</p>
+   <p id="logline">武汉大学三维飞越 · 完整预览</p>
    <div class="call">
-    <button type="button" id="watch" class="play" aria-controls="movie"><svg aria-hidden="true"><use href="#p"/></svg><span>播放预告</span></button>
-    <div class="spec"><time class="runtime" datetime="PT11S">00:11</time><i aria-hidden="true"></i><span>1080p</span></div>
+    <button type="button" id="watch" class="play" aria-controls="movie"><svg aria-hidden="true"><use href="#p"/></svg><span>播放全片</span></button>
+    <div class="spec"><time class="runtime" datetime="PT70S">01:10</time><i aria-hidden="true"></i><button class="pick" type="button" aria-haspopup="dialog" data-dialog="quality"><span>1080p</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
    </div>
   </div>
  </section>
@@ -63,13 +65,14 @@
    <div class="transport">
     <button id="leave" class="tool" aria-label="返回封面"><svg aria-hidden="true"><use href="#x"/></svg></button>
     <strong>珞珈春日</strong>
+    <button class="pick" type="button" aria-haspopup="dialog" data-dialog="quality"><span>高清</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     <button class="tool" id="fullscreen" aria-label="全屏观看"><svg aria-hidden="true"><use href="#fs"/></svg></button>
    </div>
    <div class="filmframe">
-    <video id="movie" controls playsinline webkit-playsinline preload="none" tabindex="0" poster="./player.jpg?v=11b" aria-label="飞越武大 · 珞珈春日"></video>
-    <div class="state wait" hidden id="waiting" role="status">正在加载影片…</div>
+    <video id="movie" controls playsinline webkit-playsinline preload="none" tabindex="0" poster="./player.jpg?v=70q" aria-label="飞越武大 · 珞珈春日"><track kind="subtitles" src="./places.vtt" label="沿途地标" srclang="zh-CN"></video>
+    <div class="state wait" hidden id="waiting" role="status"><span>正在加载影片…</span><button type="button" id="slower" hidden>切换省流版</button></div>
     <div class="state" hidden id="problem" role="alert">
-     <p>影片暂时无法播放，请检查网络。</p><button class="play" id="retry">重试</button>
+     <p>影片暂时无法播放，请检查网络。</p><div class="tryrow"><button class="play" id="retry">重试</button><button type="button" id="alternate">切换省流版</button></div>
     </div>
     <div class="state ending" hidden id="ending">
      <button class="play" id="again"><svg aria-hidden="true"><use href="#p"/></svg>重新播放</button>
@@ -77,7 +80,7 @@
    </div>
    <div class="now">
     <div class="where"><svg aria-hidden="true"><use href="#sound"/></svg><span id="nowName">武大牌坊</span></div>
-    <div class="stamp"><time id="elapsed">00:00</time><span>/</span><time class="runtime" datetime="PT11S">00:11</time></div>
+    <div class="stamp"><time id="elapsed">00:00</time><span>/</span><time class="runtime" datetime="PT70S">01:10</time></div>
    </div>
   </div>
  </section>
@@ -89,10 +92,26 @@
   <ol class="reel inset" id="places"></ol>
   <footer class="inset">
    <button class="footerlink" data-dialog="info" aria-haspopup="dialog">制作与资料来源</button>
-   <a id="download" href="./trailer.mp4?v=11b" download="飞越武大·珞珈春日.mp4"><svg aria-hidden="true"><use href="#save"/></svg><span>保存预告</span></a>
+   <a id="download" href="./spring.mp4?v=70q" download="飞越武大·珞珈春日 快速版.mp4"><svg aria-hidden="true"><use href="#save"/></svg><span>保存影片</span></a>
   </footer>
  </section>
 </main>
+<dialog id="quality" aria-labelledby="picktitle">
+ <header class="popupbar">
+  <h2 id="picktitle">播放画质</h2>
+  <button aria-label="关闭画质选择" class="tool" data-close><svg aria-hidden="true"><use href="#x"/></svg></button>
+ </header>
+ <div class="choices">
+  <button type="button" data-bitrate="0" aria-pressed="true">
+   <svg aria-hidden="true"><use href="#tick"/></svg>
+   <span>高清 1080p<small>保留更多树叶和瓦面细节</small></span><span class="amount"></span>
+  </button>
+  <button type="button" data-bitrate="1" aria-pressed="false">
+   <svg aria-hidden="true"><use href="#tick"/></svg>
+   <span>省流 1080p<small>适合移动网络</small></span><span class="amount"></span>
+  </button>
+ </div>
+</dialog>
 <dialog id="stillbox" aria-label="正片剧照">
  <header class="popupbar"><h2>正片剧照 <span id="stillCount"></span></h2><button class="tool" type="button" data-close aria-label="关闭剧照"><svg aria-hidden="true"><use href="#x"/></svg></button></header>
  <div class="photoFrame">
@@ -116,21 +135,22 @@
   <div class="north" aria-hidden="true">北</div>
  </div>
  <div class="maptext">
-  <p id="routeNote">选择地标，从对应镜头开始播放。</p>
+  <p id="routeNote">全程约 2.05 公里。点选地标，从对应镜头开始播放。</p>
   <p class="credit">虚拟镜头轨迹 · 校园示意图<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · ODbL 1.0</p>
  </div>
 </dialog>
 <dialog id="info" aria-labelledby="infotitle">
  <header class="popupbar"><h2 id="infotitle">影片信息</h2><button class="tool" aria-label="关闭影片信息" data-close><svg aria-hidden="true"><use href="#x"/></svg></button></header>
  <article>
-  <img class="inside" src="./inside.jpg?v=11b" alt="从九一二操场望向行政楼的双塔和中央石阶" loading="lazy">
+  <img class="inside" src="./inside.jpg?v=70q" alt="从九一二操场望向行政楼的双塔和中央石阶" loading="lazy">
   <h3>飞越武大 · 珞珈春日</h3>
-  <p id="synopsis"></p>
-  <p id="journey">从八一路牌坊进入校园，掠过万林艺术博物馆，转向九一二和行政楼。镜头沿樱花大道飞进老斋舍，沿石阶爬升至樱顶，最后回望东湖。</p>
+  <p id="synopsis">这段 70 秒的连续镜头保留了整条飞行路线。快速版采用 1080p、每秒 24 帧和立体声，部分画面使用光流补帧。全屏观看时，可以在播放器的字幕选项中打开地标名称。</p>
+  <p id="journey">从八一路牌坊进入校园，掠过万林艺术博物馆，转向行政楼和九一二操场。镜头沿樱花大道飞进老斋舍，顺着石阶飞上樱顶，最后回望东湖。</p>
+  <p class="extra"><a href="./trailer.mp4?v=70q" target="_blank" rel="noopener">观看 11 秒逐帧渲染预告 ↗</a></p>
   <p>这是用 Blender 制作的校园三维动画。阳光按武汉春日下午四点模拟。部分建筑立面、树木和人物活动根据资料推演。片中路线仅用于虚拟取景。</p>
   <details>
    <summary>画面与声音</summary>
-   <p id="production"></p>
+   <p id="production">全片共 1,680 帧，其中 592 帧由 Blender Cycles 渲染，其余画面通过相邻帧的运动推算生成。近距离掠过树枝和屋檐时，局部细节可能变形。瓦面和运动场采用漫反射材质。弦乐与钢琴主题为本片创作，风声随飞行速度变化。</p>
    <p>老建筑参考<a href="https://www.bilibili.com/video/BV14q4y1z75r/" target="_blank" rel="noopener noreferrer">武大官方影像</a>及<a href="https://www.hbda.gov.cn/info/3540" target="_blank" rel="noopener noreferrer">历史图纸</a>建模。校名参考<a href="https://www.whu.edu.cn/xxgk/wdbs.htm" target="_blank" rel="noopener noreferrer">武汉大学视觉识别资料</a>，牌坊正面题字按照片描摹。实拍资料仅用于核对，无原片画面或音轨。</p>
    <p>天空采用 Greg Zaal 与 Jarod Guest 的 Kloofendal 48d Partly Cloudy。天空及部分纹理由 <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener noreferrer">Poly Haven</a> 提供，部分人物与车辆素材来自 <a href="https://mint.gg/free-3d-models" target="_blank" rel="noopener noreferrer">Mint</a>。配乐使用 <a href="https://versilian-studios.com/vsco-community/" target="_blank" rel="noopener noreferrer">VSCO 2 Community Edition</a> 乐器采样。片名采用<a href="./OFL.txt" target="_blank" rel="noopener noreferrer">马善政毛笔楷书</a>。</p>
   </details>
@@ -146,6 +166,6 @@
  </article>
 </dialog>
 <template id="cut"><li><button class="place" type="button"><div class="shot"><img alt=""><time></time></div><span></span></button></li></template>
-<noscript>请启用 JavaScript，或<a href="./trailer.mp4?v=11b">直接播放视频</a>。</noscript>
+<noscript>请启用 JavaScript，或<a href="./spring.mp4?v=70q">直接播放视频</a>。</noscript>
 </body>
 </html>

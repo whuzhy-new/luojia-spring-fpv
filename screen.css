@@ -165,8 +165,54 @@ article #attribution p,article details p{font-size:.91rem;line-height:1.78;overf
 #problem{padding:.8rem;text-align:center}
 #problem p{font-size:.96rem;line-height:1.55}
 body:has(dialog[open]) #movie{pointer-events:none}
-@media(max-width:23.5rem){.pin span{font-size:.72rem;padding:.32rem .4rem}.maptext{padding-inline:1rem}.pin{min-height:2.3rem}}
+@media(max-width:23.5rem){.pin span{font-size:.72rem;padding:.32rem .4rem}.maptext{padding-inline:1rem}.pin{min-height:2.35rem}}
 @media(max-width:20.75rem){.pin span{font-size:.68rem;padding:.31rem .33rem}.pin{min-height:2.08rem}.maptext .credit{font-size:.73rem}}
+
+.pick,.choices button,.tryrow{display:flex;align-items:center}
+.pick{gap:.25rem;min-height:var(--tap);justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pick svg{width:.92rem;height:.92rem;padding-bottom:.05rem}
+.transport strong{margin-inline-end:auto}
+.transport .pick{font-size:.9rem;padding-inline:.5rem}
+button.pick[aria-expanded=true],.choices button[aria-pressed=true],.choices button[aria-pressed=true] small{color:var(--petal)}
+.choices{padding:.12rem 1.2rem 1rem}
+.choices button{gap:.68rem;padding:1rem .2rem;width:100%;border-top:1px solid var(--stroke);line-height:1.45}
+.choices svg{width:1.2rem;height:1.2rem;stroke-width:2.33}
+.choices [aria-pressed=false] svg{visibility:hidden}
+.choices .amount{margin-inline-start:auto;font-size:.92rem;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.choices small{display:block;color:var(--faint);margin-top:.4rem;font-size:.86rem}
+#quality{max-width:26rem}
+#slower,#alternate{font-size:.92rem;padding:.6rem .8rem;min-height:var(--tap);border:1px solid var(--stroke);background:#102924ec;border-radius:2.1rem;pointer-events:auto}
+.tryrow{gap:.75rem}
+#retry{padding-inline:1.56rem;min-width:4rem;min-height:var(--tap);height:auto}
+.extra a{font-size:.95rem;display:inline-block;padding-block:.25rem}
+#movie::cue{color:white;font-family:-apple-system,"PingFang SC",sans-serif;background-color:#061614a6;font-size:90%}
+@media(max-width:21.25rem){
+ .call{gap:.74rem}
+ .call .spec{font-size:.862rem}
+ .call .play{min-width:7.85rem;padding-inline:.94rem}
+ .choices{padding-inline:.91rem}
+ .choices button{gap:.48rem}
+ .choices small{font-size:.78rem}
+ .choices .amount{font-size:.84rem}
+ .transport{gap:.32rem}
+ .transport strong{letter-spacing:.038em}
+ .now{font-size:.87rem}
+ .stamp{gap:.27rem;font-size:.84rem}
+ .where{gap:.35rem}
+ footer{font-size:.84rem}
+}
+@media(max-width:19rem){.call{gap:.45rem}.spec{gap:.3rem}.call .play{min-width:0;padding-inline:.62rem}.where svg{display:none}}
+@media(orientation:landscape) and (max-height:35rem){.playing .transport .pick{display:none}}
+.expanded.playing .transport .pick{display:none}
+@media(hover:hover){.pick:hover,.choices button:hover{color:var(--petal)}}
+@media(max-height:41rem) and (orientation:portrait){
+ #route{max-height:calc(100svh - max(1.5rem,var(--safe)) - max(1rem,var(--cap)))}
+ #route .popupbar{padding-block:.18rem}
+ #route .maptext{padding-bottom:.93rem}
+ #mapbox{margin-bottom:.7rem}
+ #routeNote{line-height:1.55;font-size:.94rem;margin:.63rem 0}
+ #route .credit{margin-top:.43rem}
+}
 .mastlinks,.viewstills,.stillLinks,.stillLinks a,.photoNav,#photoStrip{display:flex;align-items:center}
 .mastlinks{gap:clamp(1rem,3vw,2.2rem);text-shadow:inherit}
 .mastlinks button{text-shadow:inherit;font-size:.91rem;font-weight:540;filter:drop-shadow(0 1px 3px #061e2736)}
