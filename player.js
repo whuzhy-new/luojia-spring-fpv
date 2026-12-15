@@ -13,7 +13,7 @@ const route = get('route');
 const wide = matchMedia('(orientation: landscape) and (max-height: 35rem)');
 const pad = n => String(Math.floor(n)).padStart(2,'0');
 const clock = t => pad(t/60) + ':' + pad(t%60);
-const watchLabel = sample ? '播放样片' : '播放正片';
+const watchLabel = sample ? '播放预告' : '播放正片';
 let showing = false, chapter = -1, resume = 0, trigger = watch, priorY = 0, priorX = 0;
 let pending = null, retryAt = 0, generation = 0, waitTimer;
 let player = null, mode = '', stalledAt = 0, recoveryTimer, recoveries = 0;
@@ -25,16 +25,16 @@ const setTitle = () => {
 setTitle();
 get('download').href=source;
 get('download').download='飞越武大 · 珞珈春日'+(sample?' 样片':'')+' 1080p.mp4';
-get('download').querySelector('span').textContent=sample ? '保存样片':'保存影片';
-get('logline').textContent=sample?'武汉大学校园飞越短片 · 精选镜头':'武汉大学校园三维飞越短片';
+get('download').querySelector('span').textContent=sample ? '保存预告':'保存影片';
+get('logline').textContent=sample?'武汉大学校园飞越 · 70 秒正片渲染中':'武汉大学校园三维飞越短片';
 document.querySelectorAll('.runtime').forEach(t=>{
   t.textContent=clock(duration);
   t.dateTime='PT'+duration+'S';
 });
-get('synopsis').textContent=sample?'11 秒样片，选取六段镜头。全高清画面，每秒 24 帧，立体声。':'70 秒连续镜头，全高清画面，每秒 24 帧，立体声。';
+get('synopsis').textContent=sample?'11 秒预告包含六段飞行画面。正片正在逐帧渲染，右上方的剧照已更新，能看到行政楼重檐、台阶和两侧树带的最新效果。':'70 秒连续镜头，全高清画面，每秒 24 帧，立体声。';
 if(sample) {
   get('journey').textContent='穿过牌坊，从万林艺术博物馆飞向行政楼和九一二操场，再穿过樱花，沿老斋舍飞上樱顶。';
-  get('routeNote').textContent='图中为完整飞行路线。点选地标，观看样片中的六段镜头。';
+  get('routeNote').textContent='图中为完整飞行路线。点选地标，观看预告中的六段镜头。';
 } else get('routeNote').textContent='沿约 2.05 公里的虚拟航线飞越武大。点选地标，从对应镜头开始播放。';
 get('production').textContent='以 Blender Cycles 渲染，画面为 1920 × 1080。相机沿三维曲线运动，建筑、树木与人物分层建模，瓦面和运动场使用漫反射材质。弦乐与钢琴主题为本片创作，风声随飞行速度变化。';
 
@@ -50,7 +50,7 @@ const chapterUI = chapters.map((item,index)=>{
   const li=get('cut').content.firstElementChild.cloneNode(true);
   const card=li.querySelector('button');
   const picture=card.querySelector('img');
-  picture.src='./shots/'+id+'.jpg';
+  picture.src='./shots/'+id+'.jpg?v=11b';
   picture.decoding='async';
   picture.width=532;
   picture.height=300;

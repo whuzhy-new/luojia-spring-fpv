@@ -1,5 +1,6 @@
 window.CUT = {
   "sample": true,
+  "version": "11b",
   "duration": 11,
   "source": "./trailer.mp4",
   "stream": "",
