@@ -26,10 +26,10 @@ let resumeAfterDialog = false;
 let cue = null;
 let resumeLogline = get('logline').textContent;
 function setTitle() {
-  const text=cue?'从此处看':resume>0?'继续播放':'播放全片';
+  const text=cue?'从此处看':resume>0?'继续播放':'播放正片';
   get('logline').textContent=cue ? cue.name+' · '+clock(cue.time)+' 起' : resumeLogline;
   watch.querySelector('span').textContent=text;
-  watch.setAttribute('aria-label',cue?'从 '+clock(cue.time)+' 播放'+cue.name:(resume?'从 '+clock(resume)+' 继续播放':'播放全片')+'，片长 '+duration+' 秒');
+  watch.setAttribute('aria-label',cue?'从 '+clock(cue.time)+' 播放'+cue.name:(resume?'从 '+clock(resume)+' 继续播放':'播放正片')+'，片长 '+duration+' 秒');
 }
 function setChapterLink() {
   cue=chapters.find(c=>c.id===location.hash.slice(1))||null;
@@ -40,7 +40,7 @@ setChapterLink();
 function showQuality() {
   const download=get('download');
   download.href=files[bitrate];
-  download.download='飞越武大 · 珞珈春日 快速版 '+names[bitrate]+' 1080p.mp4';
+  download.download='飞越武大 · 珞珈春日 逐帧版 '+names[bitrate]+' 1080p.mp4';
   download.querySelector('span').textContent='保存影片 · '+amounts[bitrate];
   download.setAttribute('aria-label','保存'+names[bitrate]+'版，'+amounts[bitrate]);
   pickers.forEach((btn,i)=>{

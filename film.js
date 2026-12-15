@@ -1,14 +1,14 @@
 window.CUT = {
   "sample": false,
   "duration": 70,
-  "source": "./spring.mp4?v=70q",
-  "low": "./spring-lite.mp4?v=70q",
+  "source": "./spring.mp4?v=70a",
+  "low": "./spring-lite.mp4?v=70a",
   "bytes": [
-    93283132,
-    33688892
+    93289428,
+    33661631
   ],
   "captions": "./places.vtt",
-  "version": "70q",
+  "version": "70a",
   "chapters": [
     {
       "id": "gate",
