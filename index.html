@@ -17,7 +17,7 @@
 <title>珞珈春日 · 飞越武大</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./app-icon.png">
-<link rel="stylesheet" href="./screen.css?v=70a">
+<link rel="stylesheet" href="./screen.css?v=70s1">
 <script src="./film.js?v=70a" defer></script>
 <script src="./track.js?v=70a" defer></script>
 <script src="./player.js?v=70a" defer></script>
@@ -87,7 +87,10 @@
  <section id="sequence" aria-labelledby="seqtitle">
   <div class="sectionhead inset">
    <h2 id="seqtitle">沿途取景</h2>
-   <button class="route-open" type="button" aria-haspopup="dialog" data-dialog="route"><svg aria-hidden="true"><use href="#map"/></svg>飞行路线</button>
+   <div class="scene-links">
+    <a class="route-open streets" href="./street/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5Q12 9 21 5V19Q12 15 3 19ZM8 12h8m-6-2-2 2 2 2m4-4 2 2-2 2"/></svg>街景对照</a>
+    <button class="route-open" type="button" aria-haspopup="dialog" data-dialog="route"><svg aria-hidden="true"><use href="#map"/></svg>飞行路线</button>
+   </div>
   </div>
   <ol class="reel inset" id="places"></ol>
   <footer class="inset">

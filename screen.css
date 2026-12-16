@@ -258,3 +258,13 @@ button.pick[aria-expanded=true],.choices button[aria-pressed=true],.choices butt
  .stillLinks{position:absolute;right:max(.7rem,env(safe-area-inset-right));bottom:.56rem;padding:0}
  .stillLinks a{min-height:2.34rem;padding:.42rem .7rem}
 }
+
+.scene-links{display:flex;align-items:center;gap:clamp(.65rem,3.55vw,1.5rem)}
+.scene-links .streets{color:var(--petal);text-decoration:none}
+.scene-links .streets:active{opacity:.8}
+@media(max-width:23.5rem){
+ .sectionhead{gap:.4rem;flex-wrap:wrap}
+ .scene-links{gap:.55rem}
+ .scene-links .route-open{font-size:.875rem;gap:.25rem}
+ .scene-links .route-open svg{width:1rem;height:1rem}
+}
