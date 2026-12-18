@@ -10,6 +10,7 @@
 .backFilm,.sameShot,.vOpen,.watchFilm,.byZone a,.sourcePage{min-height:var(--tap);gap:var(--inner-space);text-decoration:none}
 .backFilm,.sameShot,.sourcePage,.captionTag,.previewMark{font-size:var(--nav-size);font-weight:var(--heavy)}
 .backFilm{letter-spacing:var(--pos)}
+.miniHero .masthead .downloadLink{background:var(--panel-glass);border-radius:var(--round);padding-inline:var(--gap-narrow);color:var(--warm);text-shadow:none}
 .photoInfo,.videoTools{justify-content:space-between;gap:var(--gap-narrow)}
 .titleWrap,.library{padding-block-end:var(--section-space)}
 .vOpen,.watchFilm{width:max-content}
