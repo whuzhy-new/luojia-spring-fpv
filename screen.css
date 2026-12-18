@@ -268,3 +268,10 @@ button.pick[aria-expanded=true],.choices button[aria-pressed=true],.choices butt
  .scene-links .route-open{font-size:.875rem;gap:.25rem}
  .scene-links .route-open svg{width:1rem;height:1rem}
 }
+
+:root{
+ --next-gap:.78rem;--next-air:.96rem;--next-limit:18rem;--next-mark:.35rem;--next-font:.91rem;--next-size:3.41rem;--next-weight:520;
+}
+.pairJump{display:flex;align-items:center;gap:var(--next-gap);width:max-content;max-width:100%;min-height:var(--tap);font-size:var(--next-font);font-weight:var(--next-weight);text-decoration:none;color:var(--ice);margin-block-start:var(--next-air)}
+.pairJump img{width:var(--next-size);height:auto;border-radius:var(--next-mark)}
+.pairJump:focus-visible,.pairJump:hover,.pairJump svg{color:var(--petal)}

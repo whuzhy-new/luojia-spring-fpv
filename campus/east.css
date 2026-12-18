@@ -1,0 +1,47 @@
+:root{
+ --section-space:clamp(1.15rem,3.3vw,2.4rem);--inner-space:.44rem;--tiny-space:.18rem;--space-top:1.05rem;--gap-narrow:.82rem;--pos:.021rem;
+ --bar-height:3.2rem;--small-print:.85rem;--nav-size:.95rem;--photo-size:clamp(12.6rem,58vw,22.6rem);--preview-plant:.75rem;
+ --heavy:650;--line: .075rem;--poster-height:clamp(28rem,67svh,53rem);--wide:76rem;--read:53rem;
+ --right-edge:var(--right);--shade:rgb(3 21 17/.97);--panel-glass:rgb(0 15 11/.78);
+ --round:99rem;--photo-fit:50% 54%;--row-gap:1.4rem;--nav-baseline:.12rem;
+}
+.miniHero{min-height:var(--poster-height)}
+.backFilm,.sameShot,.watchFilm,.photoInfo,.byZone,.vOpen,.previewMark,.stories,.videoTools,.sourcePage{display:flex;align-items:center}
+.backFilm,.sameShot,.vOpen,.watchFilm,.byZone a,.sourcePage{min-height:var(--tap);gap:var(--inner-space);text-decoration:none}
+.backFilm,.sameShot,.sourcePage,.captionTag,.previewMark{font-size:var(--nav-size);font-weight:var(--heavy)}
+.backFilm{letter-spacing:var(--pos)}
+.photoInfo,.videoTools{justify-content:space-between;gap:var(--gap-narrow)}
+.titleWrap,.library{padding-block-end:var(--section-space)}
+.vOpen,.watchFilm{width:max-content}
+.byZone{list-style:none;gap:var(--row-gap);overflow:auto;scrollbar-width:none;border-block-end:var(--line) solid var(--stroke);background-color:var(--ink);padding-block-start:var(--inner-space);padding-block-end:var(--tiny-space);scroll-snap-type:x proximity}
+.byZone a{color:var(--faint);font-size:var(--nav-size);flex:none;justify-content:center;scroll-snap-align:center;border-block-end:var(--nav-baseline) solid transparent;min-height:var(--bar-height)}
+.byZone a:is(:focus-visible,:hover,[aria-current]){color:var(--petal);border-block-end-color:currentcolor}
+.byZone::-webkit-scrollbar{display:none}
+.shelf{padding-top:var(--section-space)}
+.shelf+.shelf{border-block-start:var(--line) solid var(--stroke)}
+.captionTag{font-size:var(--small-print);color:var(--faint);font-weight:400;text-align:right}
+.stories{list-style:none;gap:var(--gap);padding-block:var(--space-top) var(--section-space);scroll-padding-inline:var(--left) var(--right);scroll-snap-type:x proximity;overscroll-behavior-inline:contain;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--raised) transparent;touch-action:pan-x pan-y pinch-zoom}
+.stories li{flex:0 0 var(--photo-size);scroll-snap-align:start;min-width:0}
+.stories::-webkit-scrollbar{height:var(--tiny-space)}
+.stories::-webkit-scrollbar-thumb{background-color:var(--raised)}
+.place .previewMark{position:absolute;right:var(--inner-space);bottom:var(--inner-space);gap:var(--tiny-space);font-weight:400;padding:var(--tiny-space) var(--inner-space);font-size:var(--preview-plant);background:var(--panel-glass);border-radius:var(--curve)}
+.previewMark svg{width:var(--nav-size);height:var(--nav-size)}
+.sameShot{color:var(--petal);padding-inline:var(--inner-space)}
+.sameShot[aria-pressed=true]{color:var(--warm)}
+.headLeft{display:flex;align-items:center;gap:var(--inner-space)}
+.finePrint{max-width:var(--read);padding-inline:0;margin-inline:auto;padding-block-end:var(--space-top)}
+.sourcePage{font-weight:450;color:var(--petal)}
+.reelEnd{padding-block-end:max(var(--safe),var(--space-top))}
+.filmContainer{position:relative;aspect-ratio:16/9;max-height:76svh;max-width:var(--wide);margin:auto}
+#projection{background:var(--ink)}
+.videoTools{padding-block:var(--inner-space);color:var(--faint)}
+.downloadLink{text-decoration:none;color:var(--petal)}
+@media(min-width:55rem){:root{--photo-size:clamp(17rem,26vw,24rem)}}
+@media(max-width:31rem){:root{--row-gap:1.23rem;--nav-size:.92rem;--small-print:.807rem;--poster-height:clamp(27rem,58svh,43rem)}.stories{scrollbar-width:none}.stories::-webkit-scrollbar{display:none}}
+@media(orientation:landscape) and (max-height:35rem){:root{--poster-height:100svh}.headLeft,.sameShot{display:none}.filmContainer{max-height:100svh}.refLink{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.vOpenCard{text-decoration:none}
+.vOpenCard .shot img{height:100%}
+.stories .place>span{line-height:var(--row-gap)}
+@media(orientation:landscape) and (max-height:35rem){#stillbox #swap,#stillbox .refLink{display:none}}
